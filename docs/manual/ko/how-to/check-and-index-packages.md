@@ -96,7 +96,7 @@ pnpm keyring-market serve my-repo
 Serving the marketplace repository at http://127.0.0.1:8080/index.json
 ```
 
-서버는 시작할 때와 60초마다 `index.json` 을 다시 만듭니다. `/index.json` 과 패키지 파일만 내줍니다. 멈추려면 `Ctrl+C` 를 누르세요.
+서버는 시작할 때와 60초마다 `index.json` 을 다시 만듭니다. `/index.json`, 패키지 파일, 에이전트용 사용 안내인 `/llms.txt` 만 내줍니다. 멈추려면 `Ctrl+C` 를 누르세요.
 
 | 옵션 | 환경 변수 | 기본값 | 설명 |
 | --- | --- | --- | --- |

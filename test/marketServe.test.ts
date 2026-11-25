@@ -44,6 +44,23 @@ describe("마켓 정적 서버", () => {
     }
   });
 
+  it("/llms.txt 는 llmstxt 꼴의 안내를 내고, 적힌 경로가 실제로 응답한다", async () => {
+    const res = await fetch(`${base}/llms.txt`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    const body = await res.text();
+    const lines = body.split("\n");
+    expect(lines[0]).toMatch(/^# \S/);
+    expect(lines[2]).toMatch(/^> \S/);
+    // 서버 자신의 주소를 하드코딩하지 않는다(공개 주소 설정이 없다)
+    expect(body).not.toMatch(/https?:\/\//);
+    // 적힌 고정 경로가 모두 200 이어야 한다(라우트가 바뀌면 여기서 깨진다)
+    const routes = [...body.matchAll(/^- `(\/[^`]*)`/gm)].map((m) => m[1]!.split("<")[0]!);
+    expect(routes).toEqual(["/index.json", "/packages/", "/llms.txt"]);
+    for (const r of routes.filter((r) => r !== "/packages/")) expect((await fetch(`${base}${r}`)).status, r).toBe(200);
+    expect((await fetch(`${base}/packages/me/clock/1.0.0/keyring-package.json`)).status).toBe(200);
+  });
+
   it("판을 하나 더 넣고 다시 만들면 index.json 에 보인다", async () => {
     const src = path.join(dir, "repo", "packages", "me", "sea", "0.1.0", "keyring-package.json");
     const m = JSON.parse(await readFile(src, "utf8"));

@@ -2,11 +2,12 @@ import { lstat, readFile, realpath } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
 import { PACKAGE_TYPES, packageFileAllowed, parsePackageId, parseSemver } from "@keyring-notes/core";
+import { LLMS_TXT } from "./llmsTxt.js";
 import { buildRepoIndex } from "./pkgCli.js";
 
 /**
  * 마켓 저장소 정적 서버(`keyring-market serve`): 시작할 때와 주기마다 `index` 로 index.json 을 다시 만들고(멱등 — 바뀔 때만 쓴다),
- * `/index.json` 과 `/packages/<scope>/<name>/<version>/<파일>` 만 내준다. 이 저장소의 Docker 이미지가 띄운다 —
+ * `/index.json`·`/llms.txt`(에이전트용 사용 안내, src/llmsTxt.ts) 와 `/packages/<scope>/<name>/<version>/<파일>` 만 내준다. 이 저장소의 Docker 이미지가 띄운다 —
  * 옵션·MARKET_* 환경 변수를 바꾸면 Dockerfile·compose.yaml·사용자 문서도 같은 커밋에서 맞춘다.
  * 앱 서버와 따로 돈다(볼트·로그인 없음). TLS 는 앞의 리버스 프록시가 붙인다 — 앱은 https 저장소만 받는다.
  *
@@ -79,6 +80,7 @@ export async function startMarketServer(opts: MarketServerOptions): Promise<Mark
     };
     if (req.method !== "GET" && req.method !== "HEAD") return send(405, "", { allow: "GET, HEAD" });
     const pathname = new URL(req.url ?? "/", "http://x").pathname;
+    if (pathname === "/llms.txt") return send(200, LLMS_TXT, { "content-type": "text/plain; charset=utf-8", "cache-control": INDEX_CACHE });
     void resolveFile(opts.root, pathname)
       .then(async (f) => {
         if (!f) return send(404, "not found", { "content-type": "text/plain; charset=utf-8" });

@@ -2,7 +2,7 @@
 #
 # Builds this repository's CLI (src/) into one file, dist/cli.js, and runs
 # `keyring-market serve /srv/market`. It rebuilds /srv/market/index.json at start and every
-# MARKET_REBUILD_SECONDS, and serves /index.json and /packages/... as static files.
+# MARKET_REBUILD_SECONDS, and serves /index.json, /llms.txt and /packages/... as static files.
 #
 # The package format checks come from @keyring-notes/core, pinned in package.json to a commit
 # of the Keyring Notes repository; `pnpm install` downloads that commit from GitHub.

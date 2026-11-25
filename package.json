@@ -21,7 +21,7 @@
     "@intellectronica/ruler": "0.3.44",
     "@types/node": "^26.6.4",
     "esbuild": "^0.28.2",
-    "guideline-manage": "0.24.0",
+    "guideline-manage": "0.26.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.0.3"

@@ -95,7 +95,7 @@ pnpm keyring-market serve my-repo
 Serving the marketplace repository at http://127.0.0.1:8080/index.json
 ```
 
-The server rebuilds `index.json` at start and every 60 seconds. It serves only `/index.json` and the package files. Stop it with `Ctrl+C`.
+The server rebuilds `index.json` at start and every 60 seconds. It serves only `/index.json`, the package files and `/llms.txt`, a usage guide for agents. Stop it with `Ctrl+C`.
 
 | Option | Environment variable | Default | Description |
 | --- | --- | --- | --- |
