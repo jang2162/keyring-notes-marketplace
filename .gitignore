@@ -17,14 +17,15 @@ node_modules/
 /.worktrees/
 # Personal Orca issue command
 /.orca/issue-command
+# MCP servers are picked per developer (guideline pick --local)
+/.mcp.json
+/.mcp.json.bak
 
 # START Ruler Generated Files
 /.agents/skills
 /.claude/skills
 /.codex/config.toml
 /.codex/config.toml.bak
-/.mcp.json
-/.mcp.json.bak
 /.opencode/skills
 /AGENTS.md
 /AGENTS.md.bak
@@ -54,6 +55,7 @@ node_modules/
 /.ruler/skills/orca-worker/dispatch.md
 /.ruler/skills/orca-worker/worker-start.md
 /.ruler/skills/orca-worker/worktree.md
+/.ruler/web/99-reference.md
 /docs/guideline/README.md
 /docs/guideline/base/03-comments.md
 /docs/guideline/base/04-citation.md
@@ -80,4 +82,5 @@ node_modules/
 /docs/guideline/ruler/01-nested.md
 /docs/guideline/ruler/02-documents.md
 /docs/guideline/ruler/SETUP.md
+/docs/guideline/web/00-llms-txt.md
 # END guideline generated files

@@ -4,7 +4,6 @@
     "default": 35
   },
   "sources": {
-    "default:mcp/context7": "8f182786a2622ee518d5fe624bb4725715b0337962923d51c73d16ef3ba2044f",
     "default:rules/base/00-agent.md": "8769ce88bbe59ad56fb00ab23e4b303befafc1d73f764be15033b245ff66bb89",
     "default:rules/base/01-git.md": "a6c05de86c1758ba1a3da5454a520c54b81573947fb56c527b323286aa299972",
     "default:rules/base/02-delegation.md": "eef0e640070a54f161d3807e14af6c52231bbca488bd38d0552cf00be637676e",
@@ -37,25 +36,12 @@
     "default:rules/ruler/01-nested.md": "ef31c4113a00f5e7229f076eac8eb128508c6a11a7d0acd3c2c5de9da391a897",
     "default:rules/ruler/02-documents.md": "67e70636a76b474fbbd24c8bd1f3f05ea03e3d6821ecd89f2246082c627db039",
     "default:rules/ruler/SETUP.md": "4ec303a0399bc671a5309fdad1852456ca3ee40fd2486a73fad6f2c03a27cb9f",
+    "default:rules/web/00-llms-txt.md": "6955a39ebcfb57a41677a9a9bbd0d2ffca45f1474737d10d988ac772ad450060",
     "default:skills/guideline-export": "78f0ac736d5f6d04a1673b490e8602333e51ca7b1bb94ceb56f5daab54efe92b",
     "default:skills/guideline-sync": "b0cc253ce07d28b7c1d6d3ca9c4d7bd67f4b8b9fc7e9cc3d8c73fc9a371e3f1d",
     "default:skills/orca-worker": "cb0f73fe1f9d67ab6c674274dc8a4045cc20bbd06eb5858eed4211dcb7579055"
   },
   "outputs": [
-    {
-      "path": ".guideline/mcp/context7/README.md",
-      "items": [
-        "default:mcp/context7"
-      ],
-      "hash": "e6e5db686aa3186ad9c46126f4e724589cdc3e5a54e6c606e9ccc87014ff1232"
-    },
-    {
-      "path": ".guideline/mcp/context7/server.json",
-      "items": [
-        "default:mcp/context7"
-      ],
-      "hash": "0cb922c984b54defa9418add6828046bef6b67ade9e1b4ceb906f0d3b7546198"
-    },
     {
       "path": ".guideline/rules/base/00-agent.md",
       "items": [
@@ -279,6 +265,13 @@
         "default:rules/ruler/SETUP.md"
       ],
       "hash": "4ec303a0399bc671a5309fdad1852456ca3ee40fd2486a73fad6f2c03a27cb9f"
+    },
+    {
+      "path": ".guideline/rules/web/00-llms-txt.md",
+      "items": [
+        "default:rules/web/00-llms-txt.md"
+      ],
+      "hash": "6955a39ebcfb57a41677a9a9bbd0d2ffca45f1474737d10d988ac772ad450060"
     },
     {
       "path": ".guideline/skills/guideline-export/SKILL.md",

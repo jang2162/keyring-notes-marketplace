@@ -10,12 +10,12 @@
     "default": {
       "server": "https://guideline.develma.com",
       "items": [
-        "mcp/context7",
         "rules/base",
         "rules/base/orca",
         "rules/komodo",
         "rules/public-docs",
         "rules/ruler",
+        "rules/web",
         "skills/guideline-export",
         "skills/guideline-sync",
         "skills/orca-worker"
