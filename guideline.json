@@ -12,7 +12,7 @@
       "items": [
         "rules/base",
         "rules/base/orca",
-        "rules/komodo",
+        "rules/container-deploy",
         "rules/public-docs",
         "rules/ruler",
         "rules/web",

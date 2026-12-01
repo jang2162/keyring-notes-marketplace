@@ -41,8 +41,8 @@ node_modules/
 /.ruler/base/99-reference.md
 /.ruler/base/orca/05-switch.md
 /.ruler/base/orca/99-reference.md
+/.ruler/container-deploy/99-reference.md
 /.ruler/guideline.md
-/.ruler/komodo/99-reference.md
 /.ruler/public-docs/99-reference.md
 /.ruler/ruler.toml
 /.ruler/ruler/00-sources.md
@@ -68,9 +68,10 @@ node_modules/
 /docs/guideline/base/SETUP.md
 /docs/guideline/base/orca/06-orca-yaml.md
 /docs/guideline/base/orca/SETUP.md
-/docs/guideline/komodo/00-stack.md
-/docs/guideline/komodo/01-environment.md
-/docs/guideline/komodo/02-override.md
+/docs/guideline/container-deploy/00-compose.md
+/docs/guideline/container-deploy/01-environment.md
+/docs/guideline/container-deploy/02-override.md
+/docs/guideline/container-deploy/03-komodo.md
 /docs/guideline/public-docs/00-readme.md
 /docs/guideline/public-docs/01-images.md
 /docs/guideline/public-docs/02-manual.md
