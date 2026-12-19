@@ -1,5 +1,6 @@
 # Checks every push and pull request: tests, type check and the bundled CLI build.
-# Komodo rebuilds the official marketplace on each push to main, so a broken main reaches the server.
+# A push does not deploy the official marketplace (docs/guides/deploy-marketplace.md), but the user manual
+# builds the Docker image straight from main, so a broken main reaches people who run their own.
 name: ci
 
 on:
