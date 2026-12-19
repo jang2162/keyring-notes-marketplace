@@ -6,4 +6,10 @@ scripts:
     set -e
     # prepare runs guideline apply, which builds the gitignored agent guide outputs (AGENTS.md, .claude/ and so on)
     pnpm install --frozen-lockfile
+  archive: |
+    set -e
+    # Containers started in this worktree outlive it. No Docker daemon means none are running:
+    # skip then, because a failing archive script blocks the removal.
+    cd "$ORCA_WORKTREE_PATH"
+    if docker info >/dev/null 2>&1; then docker compose down; fi
 setupAgentStartupPolicy: wait-for-setup
