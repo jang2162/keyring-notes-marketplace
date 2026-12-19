@@ -1,4 +1,4 @@
-<!-- source: docs/manual/en/how-to/check-and-index-packages.md @ 2026-11-11 -->
+<!-- source: docs/manual/en/how-to/check-and-index-packages.md @ 2026-11-25 -->
 # 패키지 검사하고 목록 만들기
 
 `keyring-market` 명령줄 도구로 패키지 판을 검사하고 마켓 저장소의 `index.json` 을 만드는 방법입니다.

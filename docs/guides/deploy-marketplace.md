@@ -1,13 +1,13 @@
 # 공식 마켓 배포
 
-공식 마켓플레이스(`https://keyring-notes-marketplace.develma.com/`, Keyring Notes core 의 `OFFICIAL_REPO_URL`)를 띄우고 갱신하는 사람이 지킬 규칙이다. 운영자 누구나 따라 하는 절차(개인 마켓 포함)는 사용자 문서 [run-a-marketplace.md](../manual/en/how-to/run-a-marketplace.md)(번역 [ko](../manual/ko/how-to/run-a-marketplace.md))에, 저장소 형식은 앱 저장소의 [publish-packages.md](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/en/how-to/publish-packages.md) 에 있다. Docker·Komodo 의 공통 규칙은 앱 저장소의 `docs/guides/deploy-docker.md`·`docs/guides/deploy-komodo.md` 를 따른다.
+공식 마켓플레이스(`https://keyring-notes-marketplace.develma.com/`, Keyring Notes core 의 `OFFICIAL_REPO_URL`)를 띄우고 갱신하는 사람이 지킬 규칙이다. 운영자 누구나 따라 하는 절차(개인 마켓 포함)는 사용자 문서 [run-a-marketplace.md](../manual/en/how-to/run-a-marketplace.md)(번역 [ko](../manual/ko/how-to/run-a-marketplace.md))에, 저장소 형식은 앱 저장소의 [publish-packages.md](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/en/how-to/publish-packages.md) 에 있다. Docker·Komodo 의 공통 규칙은 이 저장소가 받은 지침 `docs/guideline/container-deploy/`(`guideline apply` 가 만드는 생성물)를 따른다. 앱 저장소의 배포 문서는 앱 Stack 의 규칙이라(예: Webhook 을 끈다) 여기에 쓰지 않는다.
 
 ## 구성
 
-- 이 저장소는 pnpm Node 프로젝트다(`package.json`·`pnpm-lock.yaml`, `packageManager` 는 `pnpm@10.33.0`). 소스는 `src/`: `cli.ts`(실행 이름 `keyring-market`), `pkgCli.ts`(`check`·`index`·`serve`), `marketServe.ts`(정적 서버), `lang.ts`(출력 언어). 앱 저장소의 `server/src/pkgCli.ts`·`marketServe.ts` 와 그 시험·픽스처(`server/test/fixtures/market`)를 옮겨 온 것이다. 플래그·종료 코드·경고·`MARKET_*` 환경 변수·출력은 앱의 `keyring pkg …` 와 같게 둔다 — 다르게 하려면 사용자 문서와 앱 저장소의 안내를 같은 때에 고친다.
+- 이 저장소는 pnpm Node 프로젝트다(`package.json`·`pnpm-lock.yaml`, `packageManager` 는 `pnpm@10.33.0`). 소스는 `src/`: `cli.ts`(실행 이름 `keyring-market`), `pkgCli.ts`(`check`·`index`·`serve`), `marketServe.ts`(정적 서버), `llmsTxt.ts`(`/llms.txt` 본문), `lang.ts`(출력 언어). 앱 저장소의 `server/src/pkgCli.ts`·`marketServe.ts` 와 그 시험·픽스처(`server/test/fixtures/market`)를 옮겨 온 것이다. 플래그·종료 코드·경고·`MARKET_*` 환경 변수·출력은 앱의 `keyring pkg …` 와 같게 둔다 — 다르게 하려면 사용자 문서와 앱 저장소의 안내를 같은 때에 고친다.
 - 패키지 형식 검사 코드(앱의 `packages/core`, `@keyring-notes/core`)는 옮기지 않는다. `package.json` 이 앱 저장소의 커밋에 고정한 git 의존성으로 받는다(아래 「core 고정 커밋」).
 - `Dockerfile` 은 이 저장소 소스를 `pnpm build` 로 번들 하나(`dist/cli.js`, core 와 그 의존성 포함)로 만들고, 실행 이미지에는 그 파일만 싣는다(`node_modules` 없음). `/usr/local/bin/keyring-market` 이 그 파일을 가리킨다. `.dockerignore` 는 빌드에 쓰는 파일만 보낸다(`packages/`·`.env`·`node_modules` 는 보내지 않는다).
-- 컨테이너는 `keyring-market serve /srv/market` 하나다. 시작할 때와 `MARKET_REBUILD_SECONDS` 마다 `/srv/market/index.json` 을 다시 만들고(바뀔 때만 쓴다), `/index.json`(짧은 캐시)과 `/packages/...`(긴 캐시)만 내준다. 압축하지 않는다 — 받는 쪽이 identity 만 받는다.
+- 컨테이너는 `keyring-market serve /srv/market` 하나다. 시작할 때와 `MARKET_REBUILD_SECONDS` 마다 `/srv/market/index.json` 을 다시 만들고(바뀔 때만 쓴다), `/index.json`·`/llms.txt`(짧은 캐시)와 `/packages/...`(긴 캐시)만 내준다. 압축하지 않는다 — 받는 쪽이 identity 만 받는다.
 - **패키지는 이 저장소에 두지 않는다.** 공식 패키지도 서버 폴더에 두고 `MARKET_PACKAGES` 로 `/srv/market/packages` 에 읽기 전용으로 마운트한다. 이미지는 패키지를 싣지 않는다. 범위 `@keyring` 은 공식 저장소에서만 받히므로 공식 패키지는 `<패키지 폴더>/keyring/…` 에 둔다.
 - 리버스 프록시·TLS 는 넣지 않는다. 앱과 서버 받기는 `https:` 저장소만 받으므로 공식 마켓은 반드시 프록시 뒤에서 https 로 열린다. 프록시 네트워크·`ports` 닫기는 서버의 `compose.override.yaml`(저장소에서 ignore)에 쓴다.
 - `Dockerfile` 은 BuildKit 전용 기능을 쓰지 않는다. buildx 가 없는 Docker 도 옛 빌더로 빌드한다. 앱 `Dockerfile` 의 `RUN --mount=type=secret,id=extra_ca` 는 TLS 를 다시 서명하는 사내 프록시 안에서 빌드할 때 CA 를 넘기려는 것이라 공식 마켓 서버에는 필요 없어 뺐다. 그런 망에서 빌드해야 하면 그때 다시 더하고, 사용자 문서의 준비물(BuildKit 불필요)도 같은 커밋에서 고친다.
@@ -28,7 +28,7 @@
 
 ## 개발
 
-- `pnpm install` → `pnpm typecheck`·`pnpm test`·`pnpm build`. 시험은 `test/`(옮겨 온 `pkgCli.test.ts`·`marketServe.test.ts`)이고 CLI 시험은 `tsx` 로 `src/cli.ts` 를 띄운다.
+- `pnpm install` → `pnpm typecheck`·`pnpm test`·`pnpm build`. 시험은 `test/`(`pkgCli.test.ts`·`marketServe.test.ts`·`lang.test.ts`)이고 CLI 시험은 `tsx` 로 `src/cli.ts` 를 띄운다.
 - `pnpm-workspace.yaml` 은 워크스페이스가 아니라 pnpm 10 설정(`onlyBuiltDependencies: esbuild`)을 두는 곳이다.
 
 ## Komodo Stack 설정
