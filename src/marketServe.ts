@@ -79,7 +79,9 @@ export async function startMarketServer(opts: MarketServerOptions): Promise<Mark
       res.end(req.method === "HEAD" ? undefined : body);
     };
     if (req.method !== "GET" && req.method !== "HEAD") return send(405, "", { allow: "GET, HEAD" });
-    const pathname = new URL(req.url ?? "/", "http://x").pathname;
+    // `//` 처럼 URL 로 읽히지 않는 주소에 new URL 은 던진다 — 요청 핸들러에서 던지면 서버 프로세스가 죽는다
+    const pathname = URL.parse(req.url ?? "/", "http://x")?.pathname;
+    if (pathname === undefined) return send(404, "not found", { "content-type": "text/plain; charset=utf-8" });
     if (pathname === "/llms.txt") return send(200, LLMS_TXT, { "content-type": "text/plain; charset=utf-8", "cache-control": INDEX_CACHE });
     void resolveFile(opts.root, pathname)
       .then(async (f) => {

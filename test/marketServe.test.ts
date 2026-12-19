@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import http from "node:http";
 import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
@@ -98,5 +99,20 @@ describe("마켓 정적 서버", () => {
     await symlink(path.join(dir, "outside"), path.join(dir, "repo", "packages", "me", "clock", "1.0.0", "messages"));
     const r = await fetch(`${base}/packages/me/clock/1.0.0/messages/ko.json`);
     expect(r.status).toBe(404);
+  });
+
+  it("URL 로 읽을 수 없는 요청 주소에도 404 를 내고 계속 돈다", async () => {
+    // fetch 는 주소를 먼저 다듬으므로 요청 줄을 그대로 보낸다
+    const rawStatus = (target: string) =>
+      new Promise<number | undefined>((resolve, reject) => {
+        const req = http.get(base, { path: target, agent: false, timeout: 2000 }, (res) => {
+          res.resume();
+          resolve(res.statusCode);
+        });
+        req.on("timeout", () => req.destroy(new Error(`no response: ${target}`)));
+        req.on("error", reject);
+      });
+    for (const target of ["//", "//[", "http://["]) expect(await rawStatus(target), target).toBe(404);
+    expect((await fetch(`${base}/index.json`)).status).toBe(200);
   });
 });
