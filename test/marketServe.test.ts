@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startMarketServer, type MarketServer } from "../src/marketServe.js";
 
-const fixture = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "market");
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const fixture = path.join(rootDir, "test", "fixtures", "market");
 let dir: string;
 let srv: MarketServer;
 let base: string;
@@ -55,6 +56,9 @@ describe("마켓 정적 서버", () => {
     expect(lines[2]).toMatch(/^> \S/);
     // 서버 자신의 주소를 하드코딩하지 않는다(공개 주소 설정이 없다)
     expect(body).not.toMatch(/https?:\/\//);
+    // 이미지 이름은 compose.yaml 이 빌드하는 것과 같아야 한다(CLI 이름 keyring-market 과 헷갈리기 쉽다)
+    const image = /^ *image: ([^:\s]+):local$/m.exec(await readFile(path.join(rootDir, "compose.yaml"), "utf8"))![1]!;
+    expect(body).toContain(`\`${image}\` Docker image`);
     // 적힌 고정 경로가 모두 200 이어야 한다(라우트가 바뀌면 여기서 깨진다)
     const routes = [...body.matchAll(/^- `(\/[^`]*)`/gm)].map((m) => m[1]!.split("<")[0]!);
     expect(routes).toEqual(["/index.json", "/packages/", "/llms.txt"]);

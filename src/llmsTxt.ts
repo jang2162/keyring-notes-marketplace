@@ -10,7 +10,7 @@ export const LLMS_TXT = `# Keyring Notes marketplace repository
 ## Who uses it
 
 - The Keyring Notes app, to list and install packages from this repository.
-- People who run their own repository with the \`keyring-market\` Docker image.
+- People who run their own repository with the \`keyring-notes-market\` Docker image.
 
 ## Setup
 
