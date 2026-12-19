@@ -4,7 +4,7 @@
 
 이 저장소는 Keyring Notes 의 마켓 서버(정적 패키지 저장소)와 `keyring-market check|index|serve` CLI 다. 앱 저장소(jang2162/keyring-notes)에서 옮겨 왔고, 패키지 형식 코드는 앱의 `packages/core` 에 남아 있다.
 
-- 응답은 **한국어**로 한다. **커밋 메시지는 영어**로 쓴다(이 저장소 관례). 운영 문서 `docs/guides/` 는 한국어다. 공개 문서는 영어가 원본이다: `README.md` 와 `README.ko.md`, `docs/manual/en/`(원본)과 `docs/manual/ko/`(번역)는 같은 커밋에서 함께 고친다. 플래그·환경 변수·출력·compose 설정을 바꾸면 그 사용자 문서도 고친다.
+- **커밋 메시지는 영어**로 쓴다(이 저장소 관례). 운영 문서 `docs/guides/` 는 한국어다. 공개 문서는 영어가 원본이다: `README.md` 와 `README.ko.md`, `docs/manual/en/`(원본)과 `docs/manual/ko/`(번역)는 같은 커밋에서 함께 고친다. 플래그·환경 변수·출력·compose 설정을 바꾸면 그 사용자 문서도 고친다.
 - **`main` 에 push 하면 공식 마켓이 다시 배포된다**(Komodo Stack 의 Webhook). push 전에 사람 확인을 받고, 아래 검사를 모두 통과한 것만 올린다.
 - **패키지를 이 저장소에 넣지 않는다.** 공식 패키지도 서버 폴더(`MARKET_PACKAGES`)에서 관리한다. 기본 폴더 `./packages` 는 gitignore 다. 시험 패키지는 `test/fixtures/market` 이고, 앱의 `server/test/fixtures/market` 을 바이트 그대로 옮긴 사본이다(`index.json` 이 sha256 을 담는다). 손으로 고치지 않는다.
 - **이미 낸 판의 파일은 바꾸지도 지우지도 않는다.** 기기마다 잠금이 그 판의 sha256 을 고정해 두었다. 고칠 것은 새 판으로 낸다.

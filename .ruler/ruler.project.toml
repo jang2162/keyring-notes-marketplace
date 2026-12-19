@@ -1,4 +1,4 @@
-# Ruler 설정. 지침 소스는 .ruler/, AGENTS.md·CLAUDE.md 등은 생성물이다(ruler apply).
+# Ruler 설정. 지침 소스는 .guideline/ 와 .ruler/*.md, AGENTS.md 등은 생성물이다(guideline apply). CLAUDE.md 는 만들지 않는다.
 default_agents = ["claude", "codex", "opencode"]
 nested = false
 
