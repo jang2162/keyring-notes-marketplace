@@ -1,4 +1,4 @@
-<!-- source: docs/manual/en/how-to/run-a-marketplace.md @ 2026-11-11 -->
+<!-- source: docs/manual/en/how-to/run-a-marketplace.md @ 2026-12-20 -->
 # 내 마켓플레이스 운영하기
 
 마켓 저장소를 Docker 로 띄우고 Keyring Notes 에 더하는 방법입니다.
@@ -14,7 +14,7 @@
 
 저장소는 정적 파일 폴더라 두 가지 중에서 고릅니다.
 
-- **아무 정적 호스팅.** 폴더에서 `keyring-market index` 를 실행한 뒤 올립니다. [패키지 검사하고 목록 만들기](check-and-index-packages.md)와 [저장소 올리기](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/ko/how-to/publish-packages.md#저장소-올리기)를 보세요.
+- **아무 정적 호스트.** 폴더에서 `keyring-market index` 를 실행한 뒤 올립니다. [패키지 검사하고 목록 만들기](check-and-index-packages.md)와 [저장소 올리기](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/ko/how-to/publish-packages.md#저장소-올리기)를 보세요.
 - **마켓 서버 이미지.** `index.json` 을 스스로 다시 만들고 알맞은 헤더로 파일을 내줍니다. 이 문서의 나머지는 이것을 씁니다.
 
 이미지에는 패키지가 들어 있지 않습니다. 패키지는 서버의 폴더에 두고 컨테이너에 마운트합니다.
@@ -150,22 +150,35 @@ Keyring Notes 가 패키지 형식을 바꾸면 이 저장소가 그 커밋을 �
 
 ## HTTPS 뒤에 두기
 
-Keyring Notes 는 `https:` 저장소에서만 받습니다. `http:` 와 사설망 주소는 Keyring Notes 서버 운영자가 `KEYRING_MARKET_ALLOW_HTTP`·`KEYRING_MARKET_ALLOW_PRIVATE` 로 허용했을 때만 받습니다([설정값](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/ko/configuration.md) 참고). 데스크톱 앱은 그 기기에서 허용했을 때만 받습니다.
+Keyring Notes 는 `https:` 저장소에서만 받습니다. `http:` 와 사설망 주소는 허용한 곳에서만 받습니다.
 
-마켓 서버는 HTTPS 를 내주는 리버스 프록시 뒤에 둡니다. Keyring Notes 자체의 [구성 A](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/ko/how-to/deploy-with-docker.md#구성-a-리버스-프록시-뒤)와 같습니다. `compose.override.yaml` 을 만들어 호스트 포트를 닫고 프록시 네트워크에 붙습니다.
+- **Keyring Notes 서버:** 운영자가 `KEYRING_MARKET_ALLOW_HTTP`·`KEYRING_MARKET_ALLOW_PRIVATE` 를 설정합니다. [설정값](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/ko/configuration.md)을 보세요.
+- **데스크톱 앱:** 그 기기의 앱에서 허용합니다.
+
+마켓 서버는 HTTPS 를 내주는 리버스 프록시 뒤에 둡니다. Keyring Notes 자체의 [구성 A](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/ko/how-to/deploy-with-docker.md#구성-a-리버스-프록시-뒤)와 같습니다. 프록시의 Docker 네트워크가 호스트에 먼저 있어야 합니다.
+
+클론 폴더에 `compose.override.yaml` 을 만듭니다. 호스트 포트를 닫고 프록시 네트워크에 붙는 파일입니다.
 
 ```yaml
 services:
   market:
     ports: !reset []
-    networks: [proxy]
+    networks: !override
+      - proxy
+
 networks:
   proxy:
     external: true
-    name: your-proxy-network
+    name: ${PROXY_NETWORK:?PROXY_NETWORK is required}
 ```
 
-`docker run` 에서는 `-p` 를 빼고 `--network your-proxy-network` 를 더합니다.
+그 네트워크의 이름을 `.env` 에 더한 뒤 `docker compose up -d --build` 를 다시 실행하세요.
+
+```bash
+PROXY_NETWORK=my-proxy
+```
+
+`docker run` 에서는 `-p` 를 빼고 `--network my-proxy` 를 더합니다.
 
 호스트 이름을 `market` 서비스(또는 `keyring-notes-market` 컨테이너)의 `8080` 포트로 잇습니다.
 
@@ -184,6 +197,9 @@ marketplace:
 ```
 
 같은 패키지 id 가 두 저장소에 있으면 목록 위의 저장소가 이깁니다.
+
+> [!NOTE]
+> 공식 저장소 `https://keyring-notes-marketplace.develma.com/` 는 아직 패키지를 내주지 않습니다.
 
 ## 다음 단계
 

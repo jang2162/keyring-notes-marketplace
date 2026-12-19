@@ -149,22 +149,35 @@ To use another commit, change `<COMMIT_SHA>` in your clone to a full commit SHA.
 
 ## Put it behind HTTPS
 
-Keyring Notes downloads only from `https:` repositories. Plain `http:` and private network addresses work only when the Keyring Notes server operator allows them with `KEYRING_MARKET_ALLOW_HTTP` and `KEYRING_MARKET_ALLOW_PRIVATE` (see [Configuration](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/en/configuration.md)), or on a desktop app that allows them on that device.
+Keyring Notes downloads only from `https:` repositories. Plain `http:` and private network addresses work only where they are allowed:
 
-Put the marketplace server behind a reverse proxy that serves HTTPS, as in [Setup A](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/en/how-to/deploy-with-docker.md#setup-a-behind-a-reverse-proxy) for Keyring Notes itself. Create `compose.override.yaml`, close the host port and join the proxy network:
+- **Keyring Notes server:** its operator sets `KEYRING_MARKET_ALLOW_HTTP` and `KEYRING_MARKET_ALLOW_PRIVATE`. See [Configuration](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/en/configuration.md).
+- **Desktop app:** you allow them in the app on that device.
+
+Put the marketplace server behind a reverse proxy that serves HTTPS, as in [Setup A](https://github.com/jang2162/keyring-notes/blob/main/docs/manual/en/how-to/deploy-with-docker.md#setup-a-behind-a-reverse-proxy) for Keyring Notes itself. The Docker network of the proxy must already exist on the host.
+
+Create `compose.override.yaml` in the clone. It closes the host port and joins the proxy network:
 
 ```yaml
 services:
   market:
     ports: !reset []
-    networks: [proxy]
+    networks: !override
+      - proxy
+
 networks:
   proxy:
     external: true
-    name: your-proxy-network
+    name: ${PROXY_NETWORK:?PROXY_NETWORK is required}
 ```
 
-With `docker run`, drop `-p` and add `--network your-proxy-network`.
+Add the name of that network to `.env`, then run `docker compose up -d --build` again:
+
+```bash
+PROXY_NETWORK=my-proxy
+```
+
+With `docker run`, drop `-p` and add `--network my-proxy`.
 
 Point a host name at the `market` service (or the `keyring-notes-market` container) on port `8080`.
 
@@ -183,6 +196,9 @@ marketplace:
 ```
 
 Repositories higher in the list win when two have the same package id.
+
+> [!NOTE]
+> The official repository, `https://keyring-notes-marketplace.develma.com/`, does not serve packages yet.
 
 ## Next steps
 
