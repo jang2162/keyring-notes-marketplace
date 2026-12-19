@@ -21,7 +21,7 @@ import { serverLanguage, serverText } from "./lang.js";
 /**
  * 패키지 CLI(`keyring-market check`·`index`·`serve`). 형식과 검사는 core(marketFormat.ts)가 원본이고, 여기는 폴더를 읽어 넘기기만 한다.
  * core 는 package.json 에서 앱 저장소의 커밋으로 고정해 받는다 — 앱이 패키지 형식을 바꾸면 그 고정을 올린다(docs/guides/deploy-marketplace.md).
- * 공식·개인 저장소가 같이 쓴다 — 앱 저장소 마켓 설계 「패키지 CLI」. 이 파일은 앱 저장소 server/src/pkgCli.ts 에서 옮겨 왔다.
+ * 공식·개인 저장소가 같이 쓴다.
  */
 
 /** 폴더 안 파일 전부(숨김 포함 — 허용 꼴이 아니면 checkPackageFiles 가 오류로 낸다). 경로는 `/` 로 잇는다 */
@@ -162,13 +162,13 @@ function resolveArg(p: string): string {
   return path.resolve(process.env.INIT_CWD || process.cwd(), p);
 }
 
-/** 사용법. core 의 `cli.pkg_usage` 는 앱의 `keyring pkg …` 꼴이라 여기서 실행 이름만 바꿔 쓴다 */
+/** 하위 명령이나 인자가 틀렸을 때 찍는 사용법 */
 const USAGE = {
   en: "Usage:\n  keyring-market check <package folder>\n  keyring-market index <repository folder> [--name <name>]\n  keyring-market serve <repository folder> [--host <address>] [--port <port>] [--rebuild-seconds <seconds>] [--name <name>]",
   ko: "사용법:\n  keyring-market check <패키지 폴더>\n  keyring-market index <저장소 폴더> [--name <이름>]\n  keyring-market serve <저장소 폴더> [--host <주소>] [--port <포트>] [--rebuild-seconds <초>] [--name <이름>]",
 };
 
-/** `keyring-market <check|index|serve> …`. 플래그·종료 코드·출력은 앱의 `keyring pkg …` 와 같다 */
+/** `keyring-market <check|index|serve> …`. 플래그·종료 코드·출력을 바꾸면 사용자 문서와 앱 저장소의 안내도 같은 때에 고친다 */
 export async function runPkg(args: string[]): Promise<void> {
   const [sub, dir, ...rest] = args;
   if (sub === "check" && dir && rest.length === 0) {

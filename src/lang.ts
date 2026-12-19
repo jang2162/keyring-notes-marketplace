@@ -7,8 +7,7 @@ const lang: "en" | "ko" = officialLangOf(process.env.KEYRING_LANG ?? process.env
 setErrorLanguage(lang);
 
 /**
- * CLI 의 결과 글(`cli.pkg_*`)은 이 저장소가 갖는다 — 앱은 `keyring pkg` 를 걷으며 core 메시지에서 이 키들을 지운다.
- * 글은 앱 커밋 f9434044 의 core messages(en.json·ko.json)에서 바이트 그대로 옮겼다(앱의 `keyring pkg` 와 같은 출력).
+ * CLI 의 결과 글(`cli.pkg_*`)은 이 저장소가 갖는다 — core 메시지에는 이 키들이 없다.
  * `cli.error` 와 core 오류 글(PathError 등)은 core 에서 읽는다.
  */
 export const CLI_MESSAGES: Record<"en" | "ko", Record<string, string>> = {
