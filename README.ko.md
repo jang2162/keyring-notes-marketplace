@@ -1,4 +1,4 @@
-<!-- source: README.md @ 2026-11-11 -->
+<!-- source: README.md @ 2026-12-20 -->
 <p align="center"><a href="README.md">English</a> | <b>한국어</b></p>
 
 <h1 align="center">keyring-notes-marketplace</h1>
@@ -19,7 +19,7 @@ Keyring Notes 는 마켓 저장소에서 위젯·테마·언어를 설치합니�
 - 잘못된 패키지가 있으면 마지막으로 성공한 `index.json` 을 그대로 두고 이유를 로그에 남깁니다.
 - 파일을 압축하지 않고 바이트 그대로, 앱이 기대하는 캐시 헤더와 함께 내줍니다.
 - 패키지 폴더를 읽기 전용으로 마운트하므로, 이미지에는 패키지가 들어가지 않습니다.
-- `keyring-market check`·`index` 로 판 폴더를 검사하고 `index.json` 을 만듭니다. 출력과 종료 코드는 Keyring Notes 의 옛 `keyring pkg` 와 같습니다.
+- `keyring-market check`·`index` 로 판 폴더를 검사하고 `index.json` 을 만듭니다. 둘 다 오류가 있으면 종료 코드 `1` 로 끝납니다.
 - 옛 Docker 빌더로 빌드되므로 BuildKit(`docker buildx`)이 없어도 됩니다.
 
 ## 설치
@@ -56,7 +56,7 @@ market
    docker compose up -d --build
    ```
 
-3. index 를 읽습니다.
+3. 목록을 읽습니다.
 
    ```bash
    curl http://127.0.0.1:8080/index.json

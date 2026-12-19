@@ -1,4 +1,4 @@
-<!-- source: docs/manual/en/how-to/check-and-index-packages.md @ 2026-11-25 -->
+<!-- source: docs/manual/en/how-to/check-and-index-packages.md @ 2026-12-20 -->
 # 패키지 검사하고 목록 만들기
 
 `keyring-market` 명령줄 도구로 패키지 판을 검사하고 마켓 저장소의 `index.json` 을 만드는 방법입니다.
@@ -76,7 +76,7 @@ index.json written — packages: 1, versions: 2 (/home/me/my-repo/index.json)
 `index <폴더>` 는 `my-repo/packages/<scope>/<name>/<version>/` 아래 모든 판을 읽어 `my-repo/index.json` 을 씁니다.
 
 - 모든 판을 검사하고, 첫 오류에서 멈춥니다. 오류에 그 폴더가 나옵니다.
-- 파일마다 크기와 체크섬을 재고, 매니페스트마다 표시 필드를 옮겨 씁니다.
+- 파일마다 크기와 SHA-256 체크섬을 적고, 매니페스트마다 표시 필드를 옮겨 씁니다.
 - 기존 `index.json` 의 `name` 을 지킵니다. 없으면 `--name`, 그것도 없으면 폴더 이름을 씁니다.
 - 파일이 그대로면 `index.json` 을 건드리지 않고 `index.json unchanged` 를 보여 줍니다.
 

@@ -75,7 +75,7 @@ index.json written — packages: 1, versions: 2 (/home/me/my-repo/index.json)
 `index <folder>` reads every version under `my-repo/packages/<scope>/<name>/<version>/` and writes `my-repo/index.json`:
 
 - It checks every version and stops on the first error. The error names the folder.
-- It measures each file and copies the display fields from each manifest.
+- It records the size and SHA-256 checksum of each file, and copies the display fields from each manifest.
 - It keeps the `name` of an existing `index.json`. Without one, it uses `--name`, then the folder name.
 - When the files have not changed, it leaves `index.json` untouched and prints `index.json unchanged`.
 
