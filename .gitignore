@@ -57,6 +57,7 @@ node_modules/
 /.ruler/skills/orca-worker/worker-start.md
 /.ruler/skills/orca-worker/worktree.md
 /.ruler/web/99-reference.md
+/.ruler/web/override.md
 /docs/guideline/README.md
 /docs/guideline/base/03-comments.md
 /docs/guideline/base/04-citation.md

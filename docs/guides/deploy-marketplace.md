@@ -24,7 +24,7 @@
   2. `pnpm install` 로 `pnpm-lock.yaml` 을 고친다(lock 의 `codeload.github.com/…/tar.gz/<커밋>` 이 바뀐다).
   3. `pnpm typecheck && pnpm test && pnpm build` 를 돌린다.
   4. 로컬에서 옛 빌더로 이미지를 빌드해 띄우고 `index.json` 과 파일 하나를 받아 본다(`MARKET_PACKAGES=./test/fixtures/market/packages DOCKER_BUILDKIT=0 docker compose up -d --build`). 본 뒤에 만든 컨테이너·이미지를 지운다.
-  5. `package.json`·`pnpm-lock.yaml` 을 한 커밋에 담아 push 하고, Komodo 에서 Deploy 한다.
+  5. `package.json`·`pnpm-lock.yaml` 을 한 커밋에 담고, 사람 확인을 받아 `main` 에 push 한다. Deploy 는 사람이 Komodo 에서 한다.
 - 앱의 `server/test/fixtures/market` 이 바뀌면(새 형식의 시험 패키지) 그 사본 `test/fixtures/market` 도 같은 커밋에서 다시 옮긴다. 파일은 바이트 그대로여야 한다 — `index.json` 이 sha256 을 담는다(`git -C <앱 클론> archive <커밋> server/test/fixtures/market | tar -x --strip-components=3 -C test/fixtures`).
 - 이 값은 `package.json`(과 lock) 한 곳에만 둔다. 서버에서 잠깐 다른 커밋을 써야 하면 그 서버의 클론에서 위 1–2 를 하고 빌드한다(Komodo 는 저장소를 다시 받으면 되돌아가므로, 오래 쓸 것이면 이 저장소에 커밋한다).
 

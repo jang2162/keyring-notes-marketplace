@@ -13,4 +13,4 @@
 - CLI 의 플래그·종료 코드·경고·`MARKET_*` 환경 변수·출력은 지금 꼴을 지킨다. 앱 저장소의 사용자 문서도 이것을 안내한다. 바꾸려면 이 저장소의 사용자 문서와 앱 저장소의 안내를 같은 때에 고친다. 결과 글(`cli.pkg_*`)은 core 가 아니라 `src/lang.ts` 가 갖는다.
 - `@intellectronica/ruler` 는 **`0.3.44` 로 정확히 고정**한다(앱 저장소와 같은 판). 0.3.46 은 `.mcp.json`·`opencode.json`·`.codex/config.toml` 을 gitignore 블록에서 빼서 생성물이 추적 대상으로 뜨고, 다른 판이 만든 `AGENTS.md.bak` 가 있으면 apply 를 거부한다. 올리려면 apply 뒤 `git status` 에 생성물이 뜨지 않는지 먼저 본다.
 - `Dockerfile` 에 BuildKit 전용 기능(`RUN --mount` 등)을 쓰지 않는다. buildx 가 없는 Docker 도 옛 빌더로 빌드한다.
-- 다 했다고 말하기 전에 `pnpm typecheck`, `pnpm test`, `pnpm build` 를 돌린다. `Dockerfile`·compose·서버 코드를 바꿨으면 옛 빌더(`DOCKER_BUILDKIT=0 docker compose up -d --build`)로 띄워 `/index.json` 과 패키지 파일 하나를 받아 보고, 만든 컨테이너·이미지를 지운다.
+- 다 했다고 말하기 전에 `pnpm typecheck`, `pnpm test`, `pnpm build` 를 돌린다. `Dockerfile`·compose·서버 코드를 바꿨으면 옛 빌더와 시험 패키지(`MARKET_PACKAGES=./test/fixtures/market/packages DOCKER_BUILDKIT=0 docker compose up -d --build`)로 띄워 `/index.json` 과 패키지 파일 하나를 받아 보고, 만든 컨테이너·이미지를 지운다.
